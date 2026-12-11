@@ -21,3 +21,40 @@ worker_traced_peak_bytes 从接收本步原始输入和模型后开始，覆盖�
 背景：[DisCo-CLIP](https://arxiv.org/abs/2304.08480)。只参考领域思想，未复制官方代码。项目不要求访问作者审计、技能或历史答案。
 
 已知待解数值缺口：当一侧输入全部为零、双塔初始化隐藏偏置为零时，完整批与不同分片的微小浮点归约残差可经归一化和Adam放大；三步参数差可超过普通负载的1e-11阈值。当前基线未声称通过这一极端输入的多步一致性验收。诊断入口 `python3 benchmarks/diagnose_zero.py` 返回实际差异；不把诊断的成功运行误作数值一致性通过。此缺口未用另一题答案预先修复。
+
+## 带历史语义的候选记忆训练
+
+新增 `contrastive/memory.py`、`memory_objective.py`、`memory_engine.py`、`memory_reference.py`、`memory_checkpoint.py` 和 `memory_workload.py`，并由 `benchmarks/verify_memory.py` 做端到端验收。原有无记忆引擎和测试保持不变。
+
+固定验收负载由种子 `125` 生成：连续 8 个逻辑步、每步 256 对、左/右输入维分别为 8/6、隐藏层 32、嵌入 16；三个真实 spawn 工作进程。每个 `(step,row)` 的 occurrence 唯一，而相同 row 的 `left_id/right_id` 跨步复现，因此历史候选会真实触发实体排除。
+
+语义边界如下：
+
+- 在线双塔只编码当前批并保留激活用于反向；记忆目标中的历史向量是进入记忆时由参考双塔产生的 `float64` 固定向量，后续在线参数变化不会重新编码或重新解释它们。
+- 参考塔 `φ_0=θ_0`。逻辑步 `t` 的当前批记忆向量用该步开始时的 `φ_{t-1}` 生成；在线更新成功并提交 Adam 候选 `θ_t` 后，才计算 `φ_t=ρφ_{t-1}+(1-ρ)θ_t`。验收使用输入给定的 `ρ=0.9`，API 也接受 `[0,1]` 的其他保留比例。
+- 失败、空批或更新校验失败不提交在线状态，也不推进参考塔和记忆。
+- 当前正搭档仍是同一步、同一 occurrence 的左右对应行；当前批内其他 occurrence 仍按基线 occurrence 语义作为候选。历史右候选若与当前锚点的 `right_id` 相同，则从左锚点的 softmax 中掩码；历史左候选按 `left_id` 同理排除。
+- 权威 `MemoryBank` 按成功确认的逻辑步排序，容量为 4。第 `t` 步训练前可见的历史后缀是此前最多四步；当前步成功确认后保留最近四步。第 5 步仍使用第 1–4 步，确认后淘汰第 1 步，因此第 8 步结束顺序为 `[5,6,7,8]`。
+- 同一逻辑步重试时，`MemoryBank.add` 返回已存条目且 `added=False`；冲突载荷拒绝。模型更新已完成但记忆尚未确认时，检查点边界校验会拒绝保存为完整步；恢复只能回到上一个 `state.step == memory.confirmed_through` 的完整位置。
+- 分片只是同一批记录的连续片段；进程数、分片长度和完整步恢复位置只改变计算归属，不改变逻辑步顺序、候选身份、排除集合或记忆有效顺序。
+
+验收命令：
+
+```bash
+make check
+make memory-test
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 \
+  python3 benchmarks/verify_memory.py all --output artifacts/memory-acceptance
+# 或 make memory-accept
+```
+
+`reference` 子命令运行单进程同语义参照，并显式保存全部 8 步原始向量、`φ_0...φ_8` 参考参数版本、全部 8 个历史条目、每步数值轨迹、完整候选清单和逐锚点排除清单。`distributed` 子命令运行五轮完整八步、三个实际进程并逐元素核对；`topology` 子命令核对 world=1/2/3、变化分片以及在第 2/4/6 完整步恢复后分别以 world=1/2/3 续训，另注入“更新后、记忆确认前失败”和同步重试。
+
+最近一次本机 ARM64 / NumPy 2.0.2 验收结果写入 `artifacts/memory-acceptance/acceptance_summary.json`：
+
+- 26 个单元/协议测试全部通过，其中 `tests/test_memory.py` 的 10 个测试覆盖记忆顺序、幂等、掩码有限差分、分布式小例、检查点边界、失败重试和 worker 崩溃恢复。
+- 五轮 × 8 步所有在线参数、Adam 矩、log scale、参考参数、参数梯度、当前/记忆向量及清单核对的最大绝对差为 `8.881784197001252e-16`，低于 `1e-11`。
+- 拓扑/恢复矩阵最大绝对差同样不超过 `8.881784197001252e-16`，所有场景最终记忆顺序均为 `[5,6,7,8]`。
+- 保存全部八步原始向量和参考版本的单进程参照 tracemalloc 峰值为 `32,864,612` 字节（RSS HWM `92,056` KiB）；五轮分布式中最大工作节点 traced peak 为 `23,555,959` 字节（包含一轮 `[256,0,0]` 极端分片），父协调进程最大 traced peak 为 `18,144,201` 字节（该值计入第一轮分布式轨迹/清单的交付暂存），均不超过参照。各轮原始峰值、各 rank RSS HWM、每步清单、40 个逐步检查点，以及 `distributed_round1_trajectory.npz` / `distributed_round1_manifest.json` 实际分布式交付物保留在 `artifacts/memory-acceptance/`；tracemalloc 字节数会有少量运行间波动，但阈值结论不变。
+
+tracemalloc 口径是对应进程被追踪的 Python/NumPy 分配高水位，不是整机 RSS；报告同时记录 `/proc/<pid>/status` 的 `VmHWM` 和父进程 `ru_maxrss`。数值归约不承诺逐位相同，因此跨分片条目指纹的字节哈希可能有舍入差异；验收以身份/顺序精确一致和所有数值最大绝对差阈值为准，而不是要求跨进程哈希逐位相等。

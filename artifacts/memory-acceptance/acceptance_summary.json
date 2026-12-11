@@ -1,0 +1,31 @@
+{
+  "distributed_aggregate": {
+    "all_parent_peaks_compliant": true,
+    "all_rounds_numeric_and_peak_compliant": true,
+    "all_worker_peaks_compliant": true,
+    "max_abs_error": 8.881784197001252e-16,
+    "max_parent_trace_peak_bytes": 18144201,
+    "max_worker_trace_peak_bytes": 23555959,
+    "numeric_compliant": true,
+    "peak_limit_bytes": 32864612
+  },
+  "distributed_deliverables": {
+    "reference_manifest_json": "reference_manifest.json",
+    "reference_trajectory_npz": "reference_artifacts.npz",
+    "round1_memory_manifest_json": "distributed_round1_manifest.json",
+    "round1_trajectory_npz": "distributed_round1_trajectory.npz"
+  },
+  "passed": true,
+  "reference": {
+    "reference_rss_maxrss_kib": 92056,
+    "reference_seconds": 3.7183259981684387,
+    "reference_trace_peak_bytes": 32864612,
+    "threshold_abs": 1e-11
+  },
+  "task": "seed125 explicit-history candidate memory acceptance",
+  "threshold_max_abs_error": 1e-11,
+  "topology_aggregate": {
+    "all_numeric_compliant": true,
+    "memory_orders_invariant": true
+  }
+}

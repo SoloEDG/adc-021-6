@@ -2,10 +2,14 @@ PYTHON ?= python3
 export OPENBLAS_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1
 export OMP_NUM_THREADS=1
-.PHONY: check demo bench
+.PHONY: check demo bench memory-test memory-accept
 check:
 	$(PYTHON) -m compileall -q contrastive tests benchmarks
 	$(PYTHON) -m unittest discover -s tests -v
+memory-test:
+	$(PYTHON) -m unittest tests.test_memory -v
+memory-accept:
+	$(PYTHON) benchmarks/verify_memory.py all --output artifacts/memory-acceptance
 demo:
 	$(PYTHON) -m contrastive --pairs 17 --workers 3 --batch 11 --steps 2
 bench:

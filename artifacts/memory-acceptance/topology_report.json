@@ -1,0 +1,1109 @@
+{
+  "aggregate": {
+    "all_numeric_compliant": true,
+    "memory_orders_invariant": true
+  },
+  "config": {
+    "atol": 1e-11,
+    "capacity": 4,
+    "retention": 0.9,
+    "seed": 125
+  },
+  "restore_scenarios": [
+    {
+      "checkpoint": "restore/restore-at-step-2.json",
+      "checkpoint_memory_order": [
+        1,
+        2
+      ],
+      "counts": [
+        {
+          "counts": [
+            256
+          ],
+          "step": 3
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 4
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 5
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 6
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        12389
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "numeric_compliant": true,
+      "prefix_max_abs_error": 8.881784197001252e-16,
+      "prefix_world": 3,
+      "restore_step": 2,
+      "resume_world": 1,
+      "resumed_max_abs_error": 1.6653345369377348e-16,
+      "resumed_orders": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "checkpoint": "restore/restore-at-step-2.json",
+      "checkpoint_memory_order": [
+        1,
+        2
+      ],
+      "counts": [
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 3
+        },
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 4
+        },
+        {
+          "counts": [
+            1,
+            255
+          ],
+          "step": 5
+        },
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 6
+        },
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            1,
+            255
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        12432,
+        12433
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "numeric_compliant": true,
+      "prefix_max_abs_error": 8.881784197001252e-16,
+      "prefix_world": 3,
+      "restore_step": 2,
+      "resume_world": 2,
+      "resumed_max_abs_error": 8.881784197001252e-16,
+      "resumed_orders": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "checkpoint": "restore/restore-at-step-2.json",
+      "checkpoint_memory_order": [
+        1,
+        2
+      ],
+      "counts": [
+        {
+          "counts": [
+            100,
+            100,
+            56
+          ],
+          "step": 3
+        },
+        {
+          "counts": [
+            86,
+            85,
+            85
+          ],
+          "step": 4
+        },
+        {
+          "counts": [
+            1,
+            0,
+            255
+          ],
+          "step": 5
+        },
+        {
+          "counts": [
+            100,
+            100,
+            56
+          ],
+          "step": 6
+        },
+        {
+          "counts": [
+            86,
+            85,
+            85
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            1,
+            0,
+            255
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        12518,
+        12519,
+        12520
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "numeric_compliant": true,
+      "prefix_max_abs_error": 8.881784197001252e-16,
+      "prefix_world": 3,
+      "restore_step": 2,
+      "resume_world": 3,
+      "resumed_max_abs_error": 8.881784197001252e-16,
+      "resumed_orders": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "checkpoint": "restore/restore-at-step-4.json",
+      "checkpoint_memory_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "counts": [
+        {
+          "counts": [
+            256
+          ],
+          "step": 5
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 6
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        12734
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "numeric_compliant": true,
+      "prefix_max_abs_error": 8.881784197001252e-16,
+      "prefix_world": 3,
+      "restore_step": 4,
+      "resume_world": 1,
+      "resumed_max_abs_error": 1.6653345369377348e-16,
+      "resumed_orders": [
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "checkpoint": "restore/restore-at-step-4.json",
+      "checkpoint_memory_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "counts": [
+        {
+          "counts": [
+            1,
+            255
+          ],
+          "step": 5
+        },
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 6
+        },
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            1,
+            255
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        12763,
+        12764
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "numeric_compliant": true,
+      "prefix_max_abs_error": 8.881784197001252e-16,
+      "prefix_world": 3,
+      "restore_step": 4,
+      "resume_world": 2,
+      "resumed_max_abs_error": 1.6653345369377348e-16,
+      "resumed_orders": [
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "checkpoint": "restore/restore-at-step-4.json",
+      "checkpoint_memory_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "counts": [
+        {
+          "counts": [
+            1,
+            0,
+            255
+          ],
+          "step": 5
+        },
+        {
+          "counts": [
+            100,
+            100,
+            56
+          ],
+          "step": 6
+        },
+        {
+          "counts": [
+            86,
+            85,
+            85
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            1,
+            0,
+            255
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        12821,
+        12822,
+        12823
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "numeric_compliant": true,
+      "prefix_max_abs_error": 8.881784197001252e-16,
+      "prefix_world": 3,
+      "restore_step": 4,
+      "resume_world": 3,
+      "resumed_max_abs_error": 8.881784197001252e-16,
+      "resumed_orders": [
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "checkpoint": "restore/restore-at-step-6.json",
+      "checkpoint_memory_order": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "counts": [
+        {
+          "counts": [
+            256
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        13037
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "numeric_compliant": true,
+      "prefix_max_abs_error": 8.881784197001252e-16,
+      "prefix_world": 3,
+      "restore_step": 6,
+      "resume_world": 1,
+      "resumed_max_abs_error": 1.6653345369377348e-16,
+      "resumed_orders": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "checkpoint": "restore/restore-at-step-6.json",
+      "checkpoint_memory_order": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "counts": [
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            1,
+            255
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        13052,
+        13053
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "numeric_compliant": true,
+      "prefix_max_abs_error": 8.881784197001252e-16,
+      "prefix_world": 3,
+      "restore_step": 6,
+      "resume_world": 2,
+      "resumed_max_abs_error": 1.6653345369377348e-16,
+      "resumed_orders": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "checkpoint": "restore/restore-at-step-6.json",
+      "checkpoint_memory_order": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "counts": [
+        {
+          "counts": [
+            86,
+            85,
+            85
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            1,
+            0,
+            255
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        13082,
+        13083,
+        13084
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "numeric_compliant": true,
+      "prefix_max_abs_error": 8.881784197001252e-16,
+      "prefix_world": 3,
+      "restore_step": 6,
+      "resume_world": 3,
+      "resumed_max_abs_error": 8.881784197001252e-16,
+      "resumed_orders": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ]
+    }
+  ],
+  "retry_and_confirmation": {
+    "diagnostics": {
+      "added_second": false,
+      "bank_order": [
+        1
+      ],
+      "duplicate_step": 1,
+      "entry_step": 1,
+      "same_object": true,
+      "stored_same_object": true
+    },
+    "failed_attempt_memory_order": [],
+    "idempotent_repeat_add_added": false,
+    "passed": true,
+    "retried_max_abs_error": 8.881784197001252e-16,
+    "retry_memory_order": [
+      1
+    ]
+  },
+  "uninterrupted_world_scenarios": [
+    {
+      "counts": [
+        {
+          "counts": [
+            256
+          ],
+          "step": 1
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 2
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 3
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 4
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 5
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 6
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            256
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        11994
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "numeric_compliant": true,
+      "orders": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "start_step": 1,
+      "world": 1
+    },
+    {
+      "counts": [
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 1
+        },
+        {
+          "counts": [
+            1,
+            255
+          ],
+          "step": 2
+        },
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 3
+        },
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 4
+        },
+        {
+          "counts": [
+            1,
+            255
+          ],
+          "step": 5
+        },
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 6
+        },
+        {
+          "counts": [
+            128,
+            128
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            1,
+            255
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        12059,
+        12060
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "max_abs_error": 8.881784197001252e-16,
+      "numeric_compliant": true,
+      "orders": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "start_step": 1,
+      "world": 2
+    },
+    {
+      "counts": [
+        {
+          "counts": [
+            86,
+            85,
+            85
+          ],
+          "step": 1
+        },
+        {
+          "counts": [
+            1,
+            0,
+            255
+          ],
+          "step": 2
+        },
+        {
+          "counts": [
+            100,
+            100,
+            56
+          ],
+          "step": 3
+        },
+        {
+          "counts": [
+            86,
+            85,
+            85
+          ],
+          "step": 4
+        },
+        {
+          "counts": [
+            1,
+            0,
+            255
+          ],
+          "step": 5
+        },
+        {
+          "counts": [
+            100,
+            100,
+            56
+          ],
+          "step": 6
+        },
+        {
+          "counts": [
+            86,
+            85,
+            85
+          ],
+          "step": 7
+        },
+        {
+          "counts": [
+            1,
+            0,
+            255
+          ],
+          "step": 8
+        }
+      ],
+      "distinct_worker_pids": [
+        12173,
+        12174,
+        12175
+      ],
+      "final_order": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "max_abs_error": 8.881784197001252e-16,
+      "numeric_compliant": true,
+      "orders": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "start_step": 1,
+      "world": 3
+    }
+  ]
+}
